@@ -1,0 +1,21 @@
+{% extends "base_minimal.html" %}
+{% block title %}{{ app_name }} - Telegram cloud drive{% endblock %}
+{% block wrap_class %} wide{% endblock %}
+{% block card_class %} hero{% endblock %}
+{% block content %}
+<div class="brand" style="justify-content:center">
+  <div class="mark">T</div>
+  <div style="text-align:left"><h1>{{ app_name }}</h1><span>Telegram cloud drive</span></div>
+</div>
+<h2>Your Telegram account,<br><em>turned into a drive.</em></h2>
+<p>Files are stored as documents in a private channel of your own Telegram account. The index, folders, favorites, and trash are JSON files on this server.</p>
+<div class="actions">
+  <a class="btn" href="/login">Sign in</a>
+  <a class="btn ghost" href="/register">Create an account</a>
+</div>
+<div class="grid3">
+  <div class="tile"><h3>Your account, your channel</h3><p>One private Telegram channel per user. Files never touch a shared account.</p></div>
+  <div class="tile"><h3>Streaming with ranges</h3><p>Video and audio stream directly from Telegram with HTTP Range support.</p></div>
+  <div class="tile"><h3>Optional encryption</h3><p>AES-256-GCM encryption at rest in front of Telegram, keyed by a passphrase you hold.</p></div>
+</div>
+{% endblock %}

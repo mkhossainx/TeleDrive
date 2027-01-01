@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="csrf-token" content="{{ csrf }}">
+<title>Setup - {{ app_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/connect.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="brand">
+      <div class="mark">T</div>
+      <div><h1>{{ app_name }}</h1><span>{{ username }}</span></div>
+    </div>
+    <h2>Server setup</h2>
+    <p class="sub">Connect this server to Telegram API credentials once.</p>
+
+    {% if telegram_configured %}
+      <div class="alert ok">Telegram API credentials are configured.</div>
+      <a class="btn" href="/connect" style="display:block;text-align:center;text-decoration:none">Continue</a>
+    {% elif telegram_env_locked %}
+      <div class="alert info">Configured by server environment variables.</div>
+      <a class="btn" href="/connect" style="display:block;text-align:center;text-decoration:none">Continue</a>
+    {% else %}
+      <div class="auto-card">
+        <h3>Automatic</h3>
+        <div id="auto-step-phone">
+          <div class="field">
+            <label for="auto-phone">Phone number</label>
+            <input id="auto-phone" type="tel" inputmode="tel" autocomplete="tel">
+          </div>
+          <button class="btn" id="btn-auto-start" type="button">Send code</button>
+        </div>
+        <div id="auto-step-code" class="hidden">
+          <div class="field">
+            <label for="auto-code">Code from Telegram</label>
+            <input id="auto-code" type="text" inputmode="numeric" autocomplete="one-time-code">
+          </div>
+          <div class="row">
+            <button class="btn" id="btn-auto-verify" type="button">Continue</button>
+            <button class="btn ghost" id="btn-auto-cancel" type="button" style="max-width:110px">Cancel</button>
+          </div>
+        </div>
+        <div id="auto-msg"></div>
+      </div>
+
+      <details class="adv">
+        <summary>Enter manually</summary>
+        <p class="small muted">Copy api_id and api_hash from my.telegram.org API development tools.</p>
+        <div id="manual-msg"></div>
+        <div class="field">
+          <label for="api-id">API ID</label>
+          <input id="api-id" type="text" inputmode="numeric" value="{{ api_id }}">
+        </div>
+        <div class="field">
+          <label for="api-hash">API Hash</label>
+          <input id="api-hash" type="password" autocomplete="off">
+        </div>
+        <button class="btn ghost" id="btn-creds" type="button">Save</button>
+      </details>
+    {% endif %}
+
+    <div class="stamp">v{{ version }}</div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/setup.js') }}"></script>
+</body>
+</html>

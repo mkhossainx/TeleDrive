@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>{% block title %}{{ app_name }}{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+<div class="wrap{% block wrap_class %}{% endblock %}">
+  <div class="card{% block card_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+    <div class="stamp">v{{ version }} - {{ build }}</div>
+  </div>
+</div>
+</body>
+</html>

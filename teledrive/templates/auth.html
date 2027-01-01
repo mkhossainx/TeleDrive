@@ -1,0 +1,39 @@
+{% extends "base_minimal.html" %}
+{% block title %}{{ 'Sign in' if mode == 'login' else 'Create account' }} - {{ app_name }}{% endblock %}
+{% block content %}
+<div class="brand">
+  <div class="mark">T</div>
+  <div><h1>{{ app_name }}</h1><span>Telegram cloud drive</span></div>
+</div>
+<h2 class="title">{{ 'Welcome back' if mode == 'login' else 'Create your account' }}</h2>
+<p class="sub">{{ 'Sign in to reach your Telegram-backed files.' if mode == 'login' else 'This account guards the dashboard. Your files live in your own Telegram account.' }}</p>
+{% if error %}<div class="alert">{{ error }}</div>{% endif %}
+{% if first_user and mode == 'login' %}
+  <div class="alert info">No accounts exist yet. <a href="/register" style="color:#9be7ff">Create the first one</a>.</div>
+{% endif %}
+<form method="post" action="{{ '/login' if mode == 'login' else '/register' }}">
+  <input type="hidden" name="_csrf" value="{{ csrf }}">
+  <div class="field">
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username" autocomplete="username" required minlength="3" maxlength="32" value="{{ username or '' }}" autofocus>
+  </div>
+  <div class="field">
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" autocomplete="{{ 'current-password' if mode == 'login' else 'new-password' }}" required minlength="8">
+  </div>
+  {% if mode == 'register' %}
+  <div class="field">
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" type="password" name="confirm" autocomplete="new-password" required minlength="8">
+  </div>
+  {% endif %}
+  <button class="btn" type="submit">{{ 'Sign in' if mode == 'login' else 'Create account' }}</button>
+</form>
+<div class="foot">
+  {% if mode == 'login' %}
+    New here? <a href="/register">Create an account</a>
+  {% else %}
+    Already have an account? <a href="/login">Sign in</a>
+  {% endif %}
+</div>
+{% endblock %}

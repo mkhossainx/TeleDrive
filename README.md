@@ -1,81 +1,76 @@
-<div align="center">
+# TeleDrive
 
-# ☁️ TeleDrive
+Personal cloud drive backed by private Telegram storage channels and local JSON indexes.
 
-**Turn your Telegram account into a personal cloud drive.**
+## Architecture
 
-![Version](https://img.shields.io/badge/version-1.5.1-blue)
-![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-web_app-000000?logo=flask)
-![Telethon](https://img.shields.io/badge/Telethon-MTProto-26A5E4?logo=telegram&logoColor=white)
-
-</div>
-
----
-
-## ✨ Features
-
-- 🖥️ Clean web dashboard with drag-and-drop upload
-- 📁 Folders, rename, move and copy
-- ⭐ Favorites and 🗑️ Trash with restore
-- 👀 Preview for images, video, audio and PDF
-- 📤 Upload queue with retry and cancel
-- 🔐 Encryption support (needs `cryptography`)
-- 👥 Multiple accounts, each with its own Telegram session
-
-## 🚀 Quick Start
-
-```bash
-git clone https://github.com/mkhossainx/teledrive.git
-cd teledrive
-pip install flask telethon cryptography
-python teledrive.py
+```
+teledrive/
+  config.py                 Environment and instance configuration
+  errors.py                 Domain exceptions and bounded error log
+  security.py               PBKDF2 password hashing, rate limiting, CSRF and filename sanitization
+  utils.py                  File categorization, atomic private I/O, HTTP Range parsing
+  storage/
+    json_store.py           Locked atomic JSON store with backup recovery and quarantine
+    user_store.py           Per-user JSON repository
+  services/
+    auth.py                 Account registration, authentication, and password rotation
+    crypto.py               Chunked AES-256-GCM encryption and TTL in-memory key vault
+    telegram_client.py      Dedicated Telethon event loop, login flow, channel storage, streaming
+    web_setup.py            my.telegram.org API credential retrieval service
+    files.py                Folder hierarchy, views, move/copy, trash/restore, purge, text editor
+    uploads.py              Background upload queue with encryption, cancel, retry, and clear
+    downloads.py            Plain and encrypted byte-range streaming
+    diagnostics.py          Owner self-tests and runtime diagnostics
+  web/
+    app.py                  Flask factory, dependency container, middleware, error handlers
+    helpers.py              Request/response and authorization helpers
+    routes/                 Modular blueprints for pages, APIs, and media streaming
+  runtime/
+    lock.py                 Single-instance data directory lock
+    cli.py                  CLI entry point and graceful shutdown
+  templates/                Jinja2 HTML templates
+  static/                   CSS stylesheets and browser JavaScript
 ```
 
-Open **http://127.0.0.1:5000** in your browser.
+## Quick Start
 
-1. Create the first account (it becomes the owner).
-2. Get your **API ID** and **API Hash** from [my.telegram.org](https://my.telegram.org).
-3. Enter them on the setup page.
-4. Connect your Telegram number.
+```bash
+pip install -r requirements.txt
+python run.py
+```
 
-## ⚙️ Configuration
+Or run as a module:
+
+```bash
+python -m teledrive --host 127.0.0.1 --port 5000
+```
+
+Open `http://127.0.0.1:5000` in your browser:
+
+1. Create the first account (assigned the `owner` role).
+2. Configure `api_id` and `api_hash` on `/setup` or via environment variables.
+3. Connect your Telegram account on `/connect`.
+
+## Configuration
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `TG_API_ID` / `TG_API_HASH` | none | Telegram API credentials |
+| `TG_API_ID` | unset | Telegram API ID |
+| `TG_API_HASH` | unset | Telegram API Hash |
 | `TELEDRIVE_HOST` | `127.0.0.1` | Bind address |
-| `TELEDRIVE_PORT` | `5000` | Port |
+| `TELEDRIVE_PORT` | `5000` | Listen port |
 | `TELEDRIVE_DATA` | `data` | Data directory |
-| `TELEDRIVE_COOKIE_SECURE` | `false` | Enable when serving over HTTPS |
-| `TELEDRIVE_DEBUG` | `false` | Debug mode (keep off in production) |
+| `TELEDRIVE_SECRET` | generated | Flask session signing secret |
+| `TELEDRIVE_COOKIE_SECURE` | `false` | Secure cookie flag for HTTPS |
+| `TELEDRIVE_DEBUG` | `false` | Flask debug mode |
+| `TELEDRIVE_MAX_UPLOAD` | `4294967296` | Maximum upload size in bytes |
+| `TELEDRIVE_PART_KB` | `512` | Upload part size in KB |
+| `TELEDRIVE_UPLOAD_CONCURRENCY` | `2` | Concurrent upload limit |
+| `TELEDRIVE_ALLOW_MULTI` | `false` | Allow multiple processes on one data dir |
 
-## 🔒 Security
+## Testing
 
-- **Never commit** `data/` or `api.txt`. They hold your sessions and credentials.
-- Add them to `.gitignore`:
-
-```gitignore
-data/
-api.txt
-__pycache__/
+```bash
+pytest
 ```
-
-- Use HTTPS if you expose the app to the internet.
-
-## ⚠️ Disclaimer
-
-This is an unofficial project, not affiliated with Telegram. Use it in line with Telegram's Terms of Service.
-
----
-
-<div align="center">
-
-### 👨‍💻 Developed by **Mk** · **BIZ FACTORY**
-
-[![Telegram](https://img.shields.io/badge/Telegram-@bizft-26A5E4?logo=telegram&logoColor=white)](https://t.me/bizft)
-[![GitHub](https://img.shields.io/badge/GitHub-@mkhossainx-181717?logo=github)](https://github.com/mkhossainx)
-
-⭐ **Star this repo if you like it!**
-
-</div>

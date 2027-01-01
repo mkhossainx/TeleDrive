@@ -1,0 +1,11 @@
+{% extends "base_minimal.html" %}
+{% block title %}{{ title }} - {{ app_name }}{% endblock %}
+{% block content %}
+<div class="brand">
+  <div class="mark">T</div>
+  <div><h1>{{ app_name }}</h1><span>{{ title }}</span></div>
+</div>
+<h2 class="title">{{ status }} - {{ title }}</h2>
+<p class="sub">{{ message }}</p>
+<a class="btn ghost" href="/dashboard" style="display:block;text-align:center;text-decoration:none">Back to dashboard</a>
+{% endblock %}

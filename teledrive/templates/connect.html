@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="csrf-token" content="{{ csrf }}">
+<title>Connect Telegram - {{ app_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/connect.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="brand">
+      <div class="mark">T</div>
+      <div><h1>{{ app_name }}</h1><span>{{ username }}</span></div>
+    </div>
+    <h2>Connect Telegram</h2>
+    <p class="sub">Sign in with your Telegram account. A private storage channel is created automatically.</p>
+
+    <div id="config-warning" class="alert info {% if telegram_configured %}hidden{% endif %}">
+      {% if owner %}
+        This server has no Telegram API credentials yet.
+        <a href="/setup">Open server setup</a> to configure them.
+      {% else %}
+        The server owner has not completed Telegram API setup yet.
+      {% endif %}
+    </div>
+
+    <div id="msg"></div>
+
+    {% if telegram_configured %}
+    <div class="steps"><div class="step" id="s1"></div><div class="step" id="s2"></div><div class="step" id="s3"></div></div>
+
+    <div id="step-phone">
+      <div class="field">
+        <label for="phone">Phone number (international format)</label>
+        <input id="phone" type="tel" autocomplete="tel">
+      </div>
+      <button class="btn" id="btn-phone" type="button">Send login code</button>
+    </div>
+
+    <div id="step-code" class="hidden">
+      <div class="field">
+        <label for="code">Login code from Telegram</label>
+        <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code">
+      </div>
+      <div class="row">
+        <button class="btn" id="btn-code" type="button">Verify code</button>
+        <button class="btn ghost" id="btn-restart" type="button" style="max-width:130px">Start over</button>
+      </div>
+    </div>
+
+    <div id="step-password" class="hidden">
+      <div class="alert info">This account has two-step verification enabled.</div>
+      <div class="field">
+        <label for="password">Two-step verification password</label>
+        <input id="password" type="password" autocomplete="current-password">
+      </div>
+      <button class="btn" id="btn-password" type="button">Finish sign-in</button>
+    </div>
+    {% endif %}
+
+    <div id="step-done" class="hidden">
+      <div class="alert ok">Telegram is connected and the storage channel is ready.</div>
+      <a class="btn" href="/dashboard" style="display:block;text-align:center;text-decoration:none">Open dashboard</a>
+    </div>
+
+    <div class="meta" id="meta"></div>
+    <div class="stamp">v{{ version }} - {{ build }}</div>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='js/connect.js') }}"></script>
+</body>
+</html>
